@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>3D 列印需求單｜德美生</title>
+<meta name="description" content="德美生 3D 列印工作室需求單：填寫用途、數量、材料與交期，用 LINE 傳給我們，評估後提供報價。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* 客人用的需求單：一欄、手機優先；不存任何資料，填完用 LINE 傳回 */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#07130d);--ink:light-dark(#0b0b10,#e9f3ee);--sub:light-dark(#4a5550,#9fb3aa);--line:light-dark(#d5ded9,#22382e);--mist:light-dark(#eafaf2,#0d2219);--g:light-dark(#00a862,#2fd08a);--gd:light-dark(#007a47,#7fe7b5);--warn:light-dark(#b3261e,#ff8a80);--field:light-dark(#fff,#0a1a13)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif;overflow-x:clip}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.top{background:var(--g);color:#fff;padding:24px max(5vw,16px) 20px}
+.top .in,main{max-width:640px;margin:0 auto}
+.top h1{margin:0;font-size:clamp(28px,6vw,38px);line-height:1.1;letter-spacing:-.02em}
+.top p{margin:6px 0 0;opacity:.95}
+main{padding:20px max(4vw,16px) 120px}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0 0 20px;padding:0;list-style:none}
+.steps li{background:var(--mist);border:1px solid var(--line);border-radius:10px;padding:10px;font-size:14px}
+.steps b{display:block;font:700 18px "Space Grotesk",sans-serif;color:var(--gd)}
+.card{border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:16px;display:grid;gap:14px}
+.card h2{margin:0;font-size:18px}
+label.f{display:flex;flex-direction:column;gap:4px;font-size:14px;color:var(--sub)}
+label.f em{color:var(--warn);font-style:normal}
+input,select,textarea{font:inherit;font-size:16px;color:var(--ink);background:var(--field);border:1px solid var(--line);border-radius:8px;padding:10px 12px;min-height:46px;width:100%}
+textarea{min-height:84px;resize:vertical}
+input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-visible{outline:3px solid color-mix(in srgb,var(--g) 45%,transparent);outline-offset:1px}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+fieldset{border:0;margin:0;padding:0}legend{font-size:14px;color:var(--sub);padding:0;margin-bottom:4px}
+.opts{display:flex;flex-wrap:wrap;gap:4px 16px}
+.opts label{display:flex;gap:8px;align-items:center;font-size:16px;min-height:40px}
+.opts input{width:22px;min-height:22px;accent-color:var(--g)}
+.note{font-size:14px;color:var(--sub);margin:0}
+.warn{color:var(--warn);font-size:14px;margin:0}
+.price{background:var(--mist)}
+.price table{width:100%;border-collapse:collapse;font-size:15px}
+.price td{padding:6px 0;border-bottom:1px solid var(--line)}
+.price td:last-child{text-align:right;white-space:nowrap;font-family:"Space Grotesk","Noto Sans TC",sans-serif}
+.bar{position:fixed;left:0;right:0;bottom:0;background:var(--bg);border-top:1px solid var(--line);padding:10px max(4vw,16px) calc(10px + env(safe-area-inset-bottom,0px))}
+.bar .in{max-width:640px;margin:0 auto;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+button{font:inherit;font-size:16px;min-height:48px;padding:0 18px;border-radius:10px;border:1px solid var(--line);background:var(--field);color:var(--ink);cursor:pointer}
+button.pri{background:#06c755;border-color:#06c755;color:#fff;font-weight:700;flex:1}
+#msg{width:100%;font-size:14px;color:var(--gd);margin:0}
+#preview{white-space:pre-wrap;font-size:14px;background:var(--mist);border-radius:8px;padding:12px;margin:0;overflow-wrap:anywhere}
+@media(max-width:420px){.two{grid-template-columns:minmax(0,1fr)}.steps li{font-size:13px}}
+</style>
+</head>
+<body>
+<header class="top"><div class="in">
+  <h1>3D 列印需求單</h1>
+  <p>德美生 3D 列印工作室 · 填完用 LINE 傳給我們，評估後提供報價</p>
+</div></header>
+<main>
+  <ol class="steps">
+    <li><b>1</b>填寫需求</li>
+    <li><b>2</b>按下方綠色按鈕，用 LINE 傳給我們</li>
+    <li><b>3</b>在同一個對話傳 3D 檔</li>
+  </ol>
+
+  <section class="card">
+    <h2>聯絡資料</h2>
+    <label class="f">客戶名稱／公司<input id="cName" autocomplete="organization"></label>
+    <div class="two">
+      <label class="f">聯絡人 <em>*</em><input id="cPerson" autocomplete="name"></label>
+      <label class="f">電話<input id="cTel" inputmode="tel" autocomplete="tel"></label>
+    </div>
+    <label class="f">LINE ID 或 Email<input id="cLine"></label>
+  </section>
+
+  <section class="card">
+    <h2>要印什麼</h2>
+    <label class="f">案件名稱 <em>*</em><input id="job" placeholder="例：展示座 2 款、機構外殼"></label>
+    <div class="two">
+      <label class="f">檔案名稱<input id="fName" placeholder="例：bracket_v2.stl"></label>
+      <label class="f">檔案格式<select id="fFmt"><option></option><option>STL</option><option>3MF</option><option>STEP</option><option>OBJ</option><option>照片／圖片／PDF（需建模）</option><option>其他</option></select></label>
+    </div>
+    <p class="warn" id="imgNote" hidden>只有照片、圖片或 PDF：需要先建成 3D 檔才能列印，另計設計建模費。</p>
+    <fieldset><legend>用途 <em style="color:var(--warn);font-style:normal">*</em></legend><div class="opts">
+      <label><input type="radio" name="use" value="功能件">功能件（受力、組裝）</label>
+      <label><input type="radio" name="use" value="展示品">展示品（外觀為主）</label>
+      <label><input type="radio" name="use" value="不確定">不確定</label></div></fieldset>
+    <fieldset><legend>使用環境（可複選）</legend><div class="opts">
+      <label><input type="checkbox" name="env" value="室內">室內</label>
+      <label><input type="checkbox" name="env" value="室外日曬">室外日曬</label>
+      <label><input type="checkbox" name="env" value="會受熱（50°C 以上）">會受熱（50°C 以上）</label>
+      <label><input type="checkbox" name="env" value="會受力或碰撞">會受力或碰撞</label>
+      <label><input type="checkbox" name="env" value="會碰水">會碰水</label></div></fieldset>
+    <div class="two">
+      <label class="f">數量 <em>*</em><input id="qty" type="number" min="1" value="1" inputmode="numeric"></label>
+      <label class="f">尺寸<select id="size"><option>依原檔尺寸</option><option>需要縮放（寫在備註）</option></select></label>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>材料與交期</h2>
+    <div class="two">
+      <label class="f">材料偏好<select id="mat"><option>不指定，請建議</option><option>PLA</option><option>PETG</option><option>ABS</option><option>ASA</option><option>TPU（軟料）</option></select></label>
+      <label class="f">顏色<input id="color" placeholder="例：黑、白"></label>
+    </div>
+    <label class="f">表面要求<select id="surf"><option>一般（可見層紋）</option><option>外觀面不可有支撐痕跡</option><option>需要後處理（打磨、上色）</option></select></label>
+    <div class="two">
+      <label class="f">希望交期<input id="due" type="date"></label>
+      <label class="f">取件方式<select id="pick"><option>自取</option><option>寄送</option></select></label>
+    </div>
+    <fieldset><legend>檔案是否需要保密</legend><div class="opts">
+      <label><input type="radio" name="secret" value="否">否</label>
+      <label><input type="radio" name="secret" value="是">是（有保密需求或協議）</label></div></fieldset>
+    <label class="f">備註<textarea id="cNote" placeholder="其他要求、縮放尺寸、參考照片說明等"></textarea></label>
+  </section>
+
+  <section class="card price">
+    <h2>價目參考（未稅）</h2>
+    <table>
+      <tr><td>開機費（每單；同一盤多件只收一次）</td><td>NT$350</td></tr>
+      <tr><td>小件併盤（單件 ≤ 20 g、≤ 1 小時，等 3–5 天）</td><td>開機費 NT$150</td></tr>
+      <tr><td>機時費：PLA、PETG、TPU</td><td>NT$60／小時</td></tr>
+      <tr><td>機時費：ABS、ASA、尼龍等</td><td>NT$80／小時</td></tr>
+      <tr><td>材料：PLA、PETG／ABS、ASA／TPU</td><td>NT$2／3／4.5 每克</td></tr>
+    </table>
+    <p class="note">碳纖、尼龍等工程料依線材報價；設計建模、細修打磨另計。實際價格以正式報價單為準。</p>
+  </section>
+
+  <section class="card" id="outCard" hidden>
+    <h2>將傳送的內容</h2>
+    <pre id="preview"></pre>
+  </section>
+  <p class="note">這個頁面不會儲存或上傳你填的資料；資料只會透過你自己的 LINE 傳給我們。</p>
+</main>
+<div class="bar"><div class="in">
+  <button class="pri" id="bLine">用 LINE 傳給德美生</button>
+  <button id="bCopy">複製內容</button>
+  <p id="msg" role="status"></p>
+</div></div>
+<script>
+{
+const $ = id => document.getElementById(id);
+// 德美生 LINE 加好友連結（有官方帳號或個人 ID 時填入，例如 https://line.me/ti/p/~xxxx）；空白則不顯示
+const SHOP_LINE_URL = '';
+const IDS = ['cName','cPerson','cTel','cLine','job','fName','fFmt','qty','size','mat','color','surf','due','pick','cNote'];
+const val = id => $(id).value.trim();
+const radio = nm => document.querySelector(`input[name=${nm}]:checked`)?.value || '';
+const checks = nm => [...document.querySelectorAll(`input[name=${nm}]:checked`)].map(e => e.value);
+const say = t => { $('msg').textContent = t; };
+
+function data() {
+  const d = { v: 1 };
+  for (const id of IDS) d[id] = val(id);
+  d.r_use = radio('use'); d.r_secret = radio('secret'); d.c_env = checks('env');
+  return d;
+}
+function encode(obj) {
+  const bytes = new TextEncoder().encode(JSON.stringify(obj));
+  let bin = ''; for (const b of bytes) bin += String.fromCharCode(b);
+  return btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+}
+function text() {
+  const d = data(), L = [];
+  L.push('【德美生 3D 列印需求】');
+  L.push(`客戶：${d.cName || '—'}／聯絡人：${d.cPerson || '—'}`);
+  if (d.cTel || d.cLine) L.push(`電話：${d.cTel || '—'}　LINE／Email：${d.cLine || '—'}`);
+  L.push(`案件：${d.job || '—'}`);
+  if (d.fName || d.fFmt) L.push(`檔案：${[d.fName, d.fFmt && `（${d.fFmt}）`].filter(Boolean).join('')}`);
+  L.push(`用途：${d.r_use || '—'}${d.c_env.length ? '；環境：' + d.c_env.join('、') : ''}`);
+  L.push(`數量：${d.qty || '—'}；尺寸：${d.size}`);
+  L.push(`材料：${d.mat}；顏色：${d.color || '—'}`);
+  L.push(`表面：${d.surf}`);
+  L.push(`交期：${d.due || '未指定'}；取件：${d.pick}`);
+  L.push(`保密：${d.r_secret || '未指定'}`);
+  if (d.cNote) L.push(`備註：${d.cNote}`);
+  L.push('（3D 檔請接著傳到這個對話）');
+  L.push('');
+  L.push('代碼：DMS3D1.' + encode(d));
+  return L.join('\n');
+}
+function check() {
+  const miss = [];
+  if (!val('cPerson')) miss.push('聯絡人');
+  if (!val('job')) miss.push('案件名稱');
+  if (!radio('use')) miss.push('用途');
+  if (!(parseInt(val('qty')) >= 1)) miss.push('數量');
+  if (!val('cTel') && !val('cLine')) miss.push('電話或 LINE／Email（至少一項）');
+  return miss;
+}
+function refresh() {
+  $('imgNote').hidden = !$('fFmt').value.startsWith('照片');
+  $('outCard').hidden = false; $('preview').textContent = text();
+  if ($('msg').textContent.startsWith('請先填') && !check().length) say('');
+}
+document.querySelector('main').addEventListener('input', refresh);
+document.querySelector('main').addEventListener('change', refresh);
+refresh();
+
+async function copy(t) {
+  try { await navigator.clipboard.writeText(t); return true; }
+  catch (e) {
+    const ta = document.createElement('textarea'); ta.value = t; document.body.appendChild(ta); ta.select();
+    let ok = false; try { ok = document.execCommand('copy'); } catch (e2) {} ta.remove(); return ok;
+  }
+}
+$('bLine').onclick = async () => {
+  const miss = check(); if (miss.length) { say('請先填：' + miss.join('、')); return; }
+  const t = text(); await copy(t);
+  location.href = 'https://line.me/R/share?text=' + encodeURIComponent(t);
+  say('已開啟 LINE：請選擇德美生的對話傳送（內容也已複製，可直接貼上）');
+};
+$('bCopy').onclick = async () => {
+  const miss = check(); if (miss.length) { say('請先填：' + miss.join('、')); return; }
+  say(await copy(text()) ? '已複製，請貼到與德美生的 LINE 對話' : '無法自動複製，請長按上方「將傳送的內容」複製');
+};
+if (SHOP_LINE_URL) { const a = document.createElement('a'); a.href = SHOP_LINE_URL; a.textContent = '還沒加德美生 LINE？點這裡加入'; a.style.cssText = 'width:100%;font-size:14px;color:var(--gd)'; document.querySelector('.bar .in').appendChild(a); }
+}
+</script>
+</body>
+</html>
